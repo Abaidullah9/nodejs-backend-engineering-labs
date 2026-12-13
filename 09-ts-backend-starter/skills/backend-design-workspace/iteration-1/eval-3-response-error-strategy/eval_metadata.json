@@ -1,0 +1,14 @@
+{
+  "eval_id": 3,
+  "eval_name": "response-error-strategy",
+  "prompt": "Our Express API is a mess — every endpoint returns a different JSON shape, some return 404 with HTML, some return 200 with an error in the body, and error messages are hardcoded strings scattered everywhere. Design a consistent response and error-handling strategy for us.",
+  "assertions": [
+    "Defines exactly one canonical JSON response shape (with fields like success/error_code/message/result) and shows it explicitly",
+    "Provides helper functions that build every response variant (success, error, pagination, internal error) so endpoints never hand-roll JSON",
+    "Introduces a centralized error catalog (shared error objects/classes with codes) that services throw instead of inline strings",
+    "Moves user-facing messages into a central constants module",
+    "Specifies a single explicit policy for HTTP status codes vs in-body error_code and says not to mix styles",
+    "Gives a standard controller try/catch pattern that converts thrown errors into the envelope and never leaks stack traces",
+    "Includes a migration path for existing endpoints (how to move from the current inconsistent responses without breaking clients)"
+  ]
+}

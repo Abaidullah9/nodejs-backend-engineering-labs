@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const userSignUpRoutes = require("./userSignUpRouter");
+const userLoginRoutes = require("./userLoginRouter");
+const todoRoutes = require('./todoRouter');
+const categoryRoutes = require('./categoryRouter');
+router.use('/users',userLoginRoutes);
+router.use('/users',userSignUpRoutes);
+router.use('/categories', categoryRoutes);
+router.use('/todos', todoRoutes);
+module.exports = router;

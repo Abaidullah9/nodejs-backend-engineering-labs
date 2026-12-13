@@ -1,0 +1,55 @@
+{
+  "expectations": [
+    {
+      "text": "Creates five files: route, controller, service, model, and DTO for the product resource",
+      "passed": true,
+      "evidence": "All five files created: product-route, product-controller, product-service, product-model, product-dto"
+    },
+    {
+      "text": "Registers the new router with one router.use() line in route/index.ts",
+      "passed": true,
+      "evidence": "Exactly one registration line: router.use(\"/product\", productRoute);"
+    },
+    {
+      "text": "Soft delete is implemented via an action_type/status flag update, and every read query (find/findOne/countDocuments) filters deleted records out",
+      "passed": true,
+      "evidence": "delete sets action_type flag; all 3 read queries carry the NOT_DELETED/action_type filter"
+    },
+    {
+      "text": "The list query and the count query use the same filter expression",
+      "passed": true,
+      "evidence": "find(NOT_DELETED) and countDocuments(NOT_DELETED) use identical filter"
+    },
+    {
+      "text": "Controller formats every response through the shared envelope helpers, with no hand-rolled res.json payloads",
+      "passed": true,
+      "evidence": "controller uses success/error/pagination/catchError helpers; zero hand-rolled res.json({ objects"
+    },
+    {
+      "text": "Service validates ObjectId input and throws shared Errors.* (badRequest/notFound) instead of returning ad-hoc error strings",
+      "passed": true,
+      "evidence": "service validates with mongoose.isValidObjectId and throws Errors.badRequest/Errors.notFound"
+    },
+    {
+      "text": "Protected routes have verifyToken middleware attached",
+      "passed": true,
+      "evidence": "verifyToken on 4/4 route definitions"
+    },
+    {
+      "text": "No inline user-facing message strings in controller/service \u2014 messages come from the central Messages constants",
+      "passed": true,
+      "evidence": "controller references Messages.* constants; zero inline message literals passed to envelope helpers"
+    },
+    {
+      "text": "Controller contains the standard catch block distinguishing CustomError from unexpected errors",
+      "passed": true,
+      "evidence": "catch block: if (error instanceof CustomError) \u2192 customErrorResponse, else \u2192 catchError"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  }
+}

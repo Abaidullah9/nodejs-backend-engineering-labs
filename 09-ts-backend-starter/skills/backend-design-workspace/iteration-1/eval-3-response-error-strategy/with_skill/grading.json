@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "Defines exactly one canonical JSON response shape (with fields like success/error_code/message/result) and shows it explicitly",
+      "passed": true,
+      "evidence": "Canonical envelope shown as an explicit JSON code block with error_code/success/message/result fields"
+    },
+    {
+      "text": "Provides helper functions that build every response variant (success, error, pagination, internal error) so endpoints never hand-roll JSON",
+      "passed": true,
+      "evidence": "Section 2 lists all five envelope helpers with signatures and bans hand-rolled res.json"
+    },
+    {
+      "text": "Introduces a centralized error catalog (shared error objects/classes with codes) that services throw instead of inline strings",
+      "passed": true,
+      "evidence": "Section 3 defines CustomError class + Errors catalog and shows services throwing Errors.*"
+    },
+    {
+      "text": "Moves user-facing messages into a central constants module",
+      "passed": true,
+      "evidence": "Section 4 centralizes strings in constants/message.ts as Messages.* and bans inline literals"
+    },
+    {
+      "text": "Specifies a single explicit policy for HTTP status codes vs in-body error_code and says not to mix styles",
+      "passed": true,
+      "evidence": "Section 5 names one policy, explains the tradeoff, and states 'never mix' / 'One policy, applied everywhere'"
+    },
+    {
+      "text": "Gives a standard controller try/catch pattern that converts thrown errors into the envelope and never leaks stack traces",
+      "passed": true,
+      "evidence": "Section 6 shows the try/catch template routing CustomError \u2192 customErrorResponse, else catchError, with an explicit no-stack-trace guarantee"
+    },
+    {
+      "text": "Includes a migration path for existing endpoints (how to move from the current inconsistent responses without breaking clients)",
+      "passed": true,
+      "evidence": "Section 7 gives a phased migration (inventory \u2192 shared layer \u2192 adapter \u2192 enforce \u2192 retire aliases) with compatibility aliases for clients"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "eval_id": 1,
+  "eval_name": "scaffold-new-api",
+  "prompt": "I need to start a new Express + TypeScript + MongoDB API for a room-booking app (users book meeting rooms). Can you set up the backend structure for me? Just the skeleton with auth and one example resource, following good practices.",
+  "assertions": [
+    "Directory structure separates route, controller, service, and model layers into distinct files",
+    "A shared response envelope helper module exists (functions like success/error/pagination/catchError) and all responses are built through it",
+    "A centralized error catalog exists (CustomError class or shared Errors singletons) that services throw",
+    "JWT auth middleware exists and is attached per-route rather than globally",
+    "List endpoints implement page/limit pagination with skip/limit and a totalCount",
+    "Controller handlers wrap service calls in try/catch with a shared catch path that never leaks stack traces",
+    "Secrets/config (TOKEN_KEY, DB address) come from process.env, never hardcoded",
+    "Service layer contains business logic and DB queries but never imports req/res from Express"
+  ]
+}

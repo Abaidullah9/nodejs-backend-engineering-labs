@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "title": "Wireless Bluetooth Headphones",
+    "category": "Electronics",
+    "price": 59.99,
+    "inStock": true,
+    "tags": [
+      "gadgets",
+      "wireless"
+    ],
+    "specifications": {
+      "batteryLife": "24 hours",
+      "warranty": "1 year"
+    }
+  },
+  {
+    "id": 3,
+    "title": "Stainless Steel Water Bottle",
+    "category": "Fitness",
+    "price": 24,
+    "inStock": true,
+    "tags": [
+      "eco-friendly",
+      "hydration",
+      "sports"
+    ],
+    "specifications": {
+      "capacity": "32 oz",
+      "insulation": "Double-wall vacuum"
+    }
+  },
+  {
+    "id": 2,
+    "title": "Headphones",
+    "price": 59.99,
+    "inStock": true,
+    "tags": [
+      "tools",
+      "gadgets",
+      "wireless"
+    ],
+    "specifications": {
+      "batteryLife": "24 hours",
+      "warranty": "1 year"
+    }
+  }
+]

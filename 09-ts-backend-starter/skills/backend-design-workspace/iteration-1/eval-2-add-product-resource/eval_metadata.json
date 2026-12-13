@@ -1,0 +1,16 @@
+{
+  "eval_id": 2,
+  "eval_name": "add-product-resource",
+  "prompt": "Add a new 'product' resource to my Express backend. I want the usual CRUD: create, list with pagination, get one, and soft delete. Make it match how the rest of the project is structured.",
+  "assertions": [
+    "Creates five files: route, controller, service, model, and DTO for the product resource",
+    "Registers the new router with one router.use() line in route/index.ts",
+    "Soft delete is implemented via an action_type/status flag update, and every read query (find/findOne/countDocuments) filters deleted records out",
+    "The list query and the count query use the same filter expression",
+    "Controller formats every response through the shared envelope helpers, with no hand-rolled res.json payloads",
+    "Service validates ObjectId input and throws shared Errors.* (badRequest/notFound) instead of returning ad-hoc error strings",
+    "Protected routes have verifyToken middleware attached",
+    "No inline user-facing message strings in controller/service — messages come from the central Messages constants",
+    "Controller contains the standard catch block distinguishing CustomError from unexpected errors"
+  ]
+}

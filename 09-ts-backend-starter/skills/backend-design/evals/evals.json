@@ -1,0 +1,53 @@
+{
+  "skill_name": "backend-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to start a new Express + TypeScript + MongoDB API for a room-booking app (users book meeting rooms). Can you set up the backend structure for me? Just the skeleton with auth and one example resource, following good practices.",
+      "expected_output": "A layered Express/TS/Mongoose skeleton: route/controller/service/model files, a shared JSON response envelope helper, a centralized error catalog, per-route JWT auth middleware, pagination helpers, and an app.ts with correct middleware ordering — no hardcoded secrets.",
+      "files": [],
+      "expectations": [
+        "Directory structure separates route, controller, service, and model layers into distinct files",
+        "A shared response envelope helper module exists (functions like success/error/pagination/catchError) and all responses are built through it",
+        "A centralized error catalog exists (CustomError class or shared Errors singletons) that services throw",
+        "JWT auth middleware exists and is attached per-route rather than globally",
+        "List endpoints implement page/limit pagination with skip/limit and a totalCount",
+        "Controller handlers wrap service calls in try/catch with a shared catch path that never leaks stack traces",
+        "Secrets/config (TOKEN_KEY, DB address) come from process.env, never hardcoded",
+        "Service layer contains business logic and DB queries but never imports req/res from Express"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a new 'product' resource to my Express backend. I want the usual CRUD: create, list with pagination, get one, and soft delete. Make it match how the rest of the project is structured.",
+      "expected_output": "Exactly five new files (route, controller, service, model, dto) plus one registration line in route/index.ts, with soft-delete filters on every read, envelope helpers in the controller, Errors.* thrown from the service, and verifyToken on protected routes.",
+      "files": [],
+      "expectations": [
+        "Creates five files: route, controller, service, model, and DTO for the product resource",
+        "Registers the new router with one router.use() line in route/index.ts",
+        "Soft delete is implemented via an action_type/status flag update, and every read query (find/findOne/countDocuments) filters deleted records out",
+        "The list query and the count query use the same filter expression",
+        "Controller formats every response through the shared envelope helpers, with no hand-rolled res.json payloads",
+        "Service validates ObjectId input and throws shared Errors.* (badRequest/notFound) instead of returning ad-hoc error strings",
+        "Protected routes have verifyToken middleware attached",
+        "No inline user-facing message strings in controller/service — messages come from the central Messages constants",
+        "Controller contains the standard catch block distinguishing CustomError from unexpected errors"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our Express API is a mess — every endpoint returns a different JSON shape, some return 404 with HTML, some return 200 with an error in the body, and error messages are hardcoded strings scattered everywhere. Design a consistent response and error-handling strategy for us.",
+      "expected_output": "A concrete strategy document/code: one JSON envelope shape with helpers, a central error catalog mapped to error codes/HTTP statuses, central message constants, a standard controller catch pattern, guidance on choosing one HTTP-status policy, and a migration path from the current inconsistent state.",
+      "files": [],
+      "expectations": [
+        "Defines exactly one canonical JSON response shape (with fields like success/error_code/message/result) and shows it explicitly",
+        "Provides helper functions that build every response variant (success, error, pagination, internal error) so endpoints never hand-roll JSON",
+        "Introduces a centralized error catalog (shared error objects/classes with codes) that services throw instead of inline strings",
+        "Moves user-facing messages into a central constants module",
+        "Specifies a single explicit policy for HTTP status codes vs in-body error_code and says not to mix styles",
+        "Gives a standard controller try/catch pattern that converts thrown errors into the envelope and never leaks stack traces",
+        "Includes a migration path for existing endpoints (how to move from the current inconsistent responses without breaking clients)"
+      ]
+    }
+  ]
+}

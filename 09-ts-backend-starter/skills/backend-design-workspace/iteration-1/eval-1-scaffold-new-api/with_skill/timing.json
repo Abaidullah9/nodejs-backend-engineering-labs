@@ -1,0 +1,9 @@
+{
+  "total_tokens": null,
+  "duration_ms": 123000,
+  "total_duration_seconds": 123.0,
+  "executor_start": "2026-10-08T16:40:33Z",
+  "executor_end": "2026-10-08T16:42:36Z",
+  "executor_duration_seconds": 123.0,
+  "notes": "Self-executed run (no subagents in this environment); tokens unavailable"
+}

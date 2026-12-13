@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Directory structure separates route, controller, service, and model layers into distinct files",
+      "passed": true,
+      "evidence": "All four layer files present: source/route/room-route.ts, source/controller/room-controller.ts, source/service/room-service.ts, source/model/room-model.ts"
+    },
+    {
+      "text": "A shared response envelope helper module exists (functions like success/error/pagination/catchError) and all responses are built through it",
+      "passed": true,
+      "evidence": "common.ts defines ['success', 'error', 'pagination', 'catchError']; controllers use all of them; zero hand-rolled res.json({ objects"
+    },
+    {
+      "text": "A centralized error catalog exists (CustomError class or shared Errors singletons) that services throw",
+      "passed": true,
+      "evidence": "custom-errors.ts defines CustomError + Errors catalog; room-service throws Errors.badRequest/notFound/exception"
+    },
+    {
+      "text": "JWT auth middleware exists and is attached per-route rather than globally",
+      "passed": true,
+      "evidence": "middleware/auth.ts verifies JWT; verifyToken present on all 1 resource route files; auth-route stays public"
+    },
+    {
+      "text": "List endpoints implement page/limit pagination with skip/limit and a totalCount",
+      "passed": true,
+      "evidence": "room-service uses skip/limit + countDocuments\u2192totalCount; controller defaults page/limit and wraps with pagination()"
+    },
+    {
+      "text": "Controller handlers wrap service calls in try/catch with a shared catch path that never leaks stack traces",
+      "passed": true,
+      "evidence": "Both controllers have try/catch routing unexpected errors through catchError(); no .stack referenced anywhere"
+    },
+    {
+      "text": "Secrets/config (TOKEN_KEY, DB address) come from process.env, never hardcoded",
+      "passed": true,
+      "evidence": "TOKEN_KEY and DB_ADDRESS read from process.env; no hardcoded key or mongodb:// literal in any output file"
+    },
+    {
+      "text": "Service layer contains business logic and DB queries but never imports req/res from Express",
+      "passed": true,
+      "evidence": "No express imports in any of 2 service files"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}
